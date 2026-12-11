@@ -10,11 +10,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'microsoft'
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - name: Install MAUI workload
-        run: dotnet workload install maui
+      - name: Install MAUI Android workload
+        run: dotnet workload install maui-android
       - name: Build Android APK
         run: dotnet publish OfflineMathSolver/OfflineMathSolver.csproj -f net10.0-android -c Release
       - name: Upload Android APK
@@ -33,4 +38,9 @@ jobs:
       - name: Install MAUI workload
         run: dotnet workload install maui
       - name: Build iOS App
-        run: dotnet build OfflineMathSolver/OfflineMathSolver.csproj -f net10.0-ios -c Release /p:ArchiveOnBuild=false
+        run: dotnet build OfflineMathSolver/OfflineMathSolver.csproj -f net10.0-ios -c Release /p:ArchiveOnBuild=false /p:_XcodeVersionCheck=false
+      - name: Upload iOS Build
+        uses: actions/upload-artifact@v4
+        with:
+          name: iOS-App
+          path: OfflineMathSolver/bin/Release/net10.0-ios/ios-arm64/*.app
