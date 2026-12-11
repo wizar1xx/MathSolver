@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="OfflineMathSolver.MainPage"
+             Title="Offline Math Solver"
+             BackgroundColor="#121212">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+
+            <Label Text="Оффлайн Решатель Задач"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center" />
+
+            <Button x:Name="BtnCapture"
+                    Text="📷 Сфотографировать задачу"
+                    FontSize="18"
+                    HeightRequest="55"
+                    BackgroundColor="#2563EB"
+                    TextColor="White"
+                    CornerRadius="12"
+                    Clicked="OnCaptureClicked" />
+
+            <Border Stroke="#333333" StrokeThickness="1" StrokeShape="RoundRectangle 12" HeightRequest="200" BackgroundColor="#1E1E1E">
+                <Image x:Name="ImgPreview" Aspect="AspectFit" />
+            </Border>
+
+            <Label Text="Распознанное условие (можно поправить):"
+                   TextColor="#A1A1AA"
+                   FontSize="14" />
+
+            <Entry x:Name="EntryEquation"
+                   Placeholder="Например: x^2 - 5x + 6 = 0"
+                   PlaceholderColor="#666666"
+                   TextColor="White"
+                   BackgroundColor="#1E1E1E"
+                   FontSize="18"
+                   HeightRequest="50" />
+
+            <Button x:Name="BtnSolve"
+                    Text="⚡ Решить без интернета"
+                    FontSize="18"
+                    HeightRequest="55"
+                    BackgroundColor="#10B981"
+                    TextColor="White"
+                    CornerRadius="12"
+                    Clicked="OnSolveClicked" />
+
+            <Border Stroke="#10B981" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="15" BackgroundColor="#1E1E1E">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Ответ:" TextColor="#10B981" FontAttributes="Bold" FontSize="16" />
+                    <Label x:Name="LblResult"
+                           Text="Сделайте фото или введите уравнение"
+                           TextColor="White"
+                           FontSize="18" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+
