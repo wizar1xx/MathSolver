@@ -1,4 +1,4 @@
-name: Build Android and iOS
+﻿name: Build Android and iOS
 
 on:
   push:
@@ -37,7 +37,7 @@ jobs:
       - name: Restore MAUI workloads
         run: dotnet workload restore OfflineMathSolver/OfflineMathSolver.csproj
       - name: Build iOS App
-        run: dotnet build OfflineMathSolver/OfflineMathSolver.csproj -f net10.0-ios -c Release /p:ArchiveOnBuild=false
+        run: dotnet build OfflineMathSolver/OfflineMathSolver.csproj -f net10.0-ios -r ios-arm64 -c Release /p:ArchiveOnBuild=false /p:EnableCodeSigning=false /p:_RequireCodeSigning=false
       - name: Upload iOS Build
         uses: actions/upload-artifact@v4
         with:
